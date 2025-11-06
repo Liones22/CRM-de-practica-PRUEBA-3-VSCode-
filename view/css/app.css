@@ -1,0 +1,575 @@
+/* ========================================================================== TEMA CRM — SIN GRADIENTES Paleta - Primario (acentos/texto sobre nav): #EEAB04 - Secundario (fondos de barras): #1A1330 - Contenido: blanco ========================================================================== */ /* =========================== 1) TOKENS / VARIABLES =========================== */
+:root {
+  /* Marca */
+  --color-primary: #eeab04; /* amarillo */
+  --color-secondary: #1a1330; /* morado oscuro */ /* Superficie y texto */
+  --paper: #ffffff;
+  --ink: #0f172a;
+  --muted: #6b7280; /* Bordes/sombras/anillo */
+  --border: #e5e7eb;
+  --panel-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --ring: #eeab04; /* Estados semánticos */
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --alert: #ef4444; /* Status bar (neutros) */
+  --status-bg: #fafbfc;
+  --status-border: #e5e7eb; /* Heatmap (hábitos de pago) */
+  --ok: #67c59b;
+  --d30: #f2b04d;
+  --d60: #f28a2e;
+  --d90: #e85f26;
+  --d120: #cd4a7c;
+  --d150: #9e3db0;
+  --d180: #7a2a8a;
+  --noinfo: #edf2f7;
+  --postponement: #c20000;
+} /* =========================== 2) BASE =========================== */
+html,
+body {
+  height: 100%;
+}
+body.crm-theme {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+    Noto Sans, Helvetica Neue, Arial;
+} /* Accesibilidad: util para labels invisibles */
+.show-for-sr {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px);
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden;
+} /* =========================== 3) NAVEGACIÓN: SIDEBAR / TOPBAR / TITLEBAR =========================== */ /* --- Sidebar lateral --- */
+.crm-sidebar {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+  border-right: 4px solid var(--color-primary);
+  padding-top: 16px;
+}
+.crm-sidebar a,
+.crm-sidebar p,
+.crm-sidebar label,
+.crm-sidebar h5,
+.crm-sidebar .crm-brand strong,
+.crm-sidebar .crm-brand small {
+  color: var(--color-primary);
+}
+.crm-side-title {
+  margin-top: 8px;
+  border-top: 1px solid var(--color-primary);
+  padding-top: 12px;
+} /* Bloque de marca en sidebar */
+.crm-brand-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+} /* Punto de marca mini (decorativo) */
+.crm-logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-primary);
+} /* --- Topbar --- */
+.crm-topbar {
+  background: var(--color-secondary);
+  border-bottom: 4px solid var(--color-primary);
+} /* Marca/links en topbar */
+.crm-brand-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 10px;
+}
+.crm-brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--color-primary) !important;
+  font-weight: 700;
+}
+.crm-brand-link:hover {
+  opacity: 0.85;
+} /* Logo imagen en topbar */
+.crm-brand-img {
+  display: block;
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+} /* --- Titlebar móvil (mismos colores que topbar) --- */
+.crm-titlebar {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+  border-bottom: 4px solid var(--color-primary);
+} /* =========================== 4) MENÚ RESPONSIVE (Foundation top-bar) - Contenedor de nivel superior con esquema invertido - Submenús explícitamente en blanco =========================== */
+#responsive-menu .top-bar-left > ul.dropdown.menu {
+  background: var(--color-secondary) !important;
+  color: var(--color-primary) !important;
+  border-radius: 8px;
+  padding: 0 8px;
+}
+#responsive-menu .top-bar-left > ul.dropdown.menu > li > a {
+  color: var(--color-primary) !important;
+  font-weight: 700;
+}
+#responsive-menu .top-bar-left > ul.dropdown.menu > li > a:hover {
+  opacity: 0.85;
+} /* Submenús SIEMPRE en blanco */
+#responsive-menu .top-bar-left ul.dropdown.menu .is-dropdown-submenu,
+#responsive-menu .top-bar-left ul.dropdown.menu .submenu {
+  background: #ffffff !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border);
+}
+#responsive-menu .top-bar-left ul.dropdown.menu .submenu a {
+  color: var(--ink) !important;
+} /* Top-bar derecha: contenedor de botones */
+#responsive-menu .top-bar-right > ul.menu {
+  background: var(--color-secondary) !important;
+  color: var(--color-primary);
+  border-radius: 8px;
+  padding: 4px 8px;
+} /* =========================== 5) CONTENIDO / COMPONENTES =========================== */ /* --- Wrapper de contenido principal --- */
+.crm-content {
+  background: var(--paper);
+} /* --- Tabs (blancos) --- */
+.crm-tabs {
+  background: #fff;
+  border: 0;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.crm-tabs .tabs-title > a {
+  color: #111827;
+  border-bottom: 3px solid transparent;
+  padding-bottom: 8px;
+}
+.crm-tabs .tabs-title:hover > a {
+  color: #000;
+}
+.crm-tabs .tabs-title.is-active > a {
+  color: #111827;
+  border-bottom-color: #111827;
+} /* --- Accordions (jQuery UI) blancos --- */
+.jqueryui-scope .ui-accordion .ui-accordion-header {
+  background: #fff;
+  color: #111827;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 8px 0;
+}
+.jqueryui-scope .ui-accordion .ui-accordion-content {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  box-shadow: var(--panel-shadow);
+} /* --- Editor simple + contador --- */
+#panel1c .wrap {
+  max-width: none;
+}
+.wrap {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+#page {
+  width: 100%;
+  height: 280px;
+  border: 1px solid var(--border);
+  box-shadow: var(--panel-shadow);
+  font-size: 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Lucida Grande";
+  padding: 12px;
+  white-space: pre-line;
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+}
+#page:focus {
+  box-shadow: var(--panel-shadow), 0 0 0 2px var(--ring) inset;
+} /* Barra de estado (neutra) */
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--status-border);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: var(--status-bg);
+} /* --- Select proxy (Estado del lead) --- */
+.select-proxy {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+.select-proxy .visual {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #fff;
+  color: #111;
+} /* El select real se hace “invisible” hasta abrir */
+.select-proxy select {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: transparent;
+  appearance: auto;
+}
+.select-proxy.open .visual {
+  opacity: 0;
+}
+.select-proxy.open select {
+  color: initial;
+} /* --- Botones (colores sólidos, sin gradientes) --- */
+.button {
+  border-radius: 10px;
+  border: 1px solid var(--color-secondary);
+  background: var(--color-secondary);
+  color: var(--color-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+  transition: transform 0.02s, filter 0.15s, box-shadow 0.15s, background 0.15s,
+    color 0.15s, border-color 0.15s;
+}
+.button:hover {
+  filter: brightness(1.06);
+}
+.button:active {
+  transform: translateY(1px);
+}
+.button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(238, 171, 4, 0.35);
+}
+.button:disabled,
+.button[disabled] {
+  filter: none;
+  opacity: 0.7;
+  cursor: not-allowed;
+} /* Variante primaria (fondo amarillo, texto morado) */
+.button.primary {
+  background: var(--color-primary);
+  color: var(--color-secondary);
+  border-color: var(--color-primary);
+}
+.button.primary:hover {
+  filter: brightness(1.05);
+} /* Semánticos */
+.button.success {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+.button.success:hover {
+  filter: brightness(1.05);
+}
+.button.warning {
+  background: var(--warning);
+  border-color: var(--warning);
+  color: #1f1300;
+}
+.button.warning:hover {
+  filter: brightness(1.05);
+}
+.button.alert {
+  background: var(--alert);
+  border-color: var(--alert);
+  color: #fff;
+}
+.button.alert:hover {
+  filter: brightness(1.05);
+} /* Variante hollow (borde de marca, fondo blanco) */
+.button.hollow {
+  background: #fff;
+  color: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+.button.hollow:hover {
+  background: var(--color-primary);
+  color: var(--color-secondary);
+  border-color: var(--color-primary);
+} /* --- Tablas (blancas) --- */
+.crm-table thead th {
+  background: #fff;
+  color: #111827;
+  border-bottom: 1px solid var(--border);
+}
+.crm-table tbody td {
+  color: #374151;
+} /* --- Badges (neutros) --- */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #111827;
+}
+.badge-new {
+  border-color: #e9d5ff;
+  color: #6b21a8;
+  background: #faf5ff;
+}
+.badge-review {
+  border-color: #fde68a;
+  color: #92400e;
+  background: #fffbeb;
+}
+.badge-cancelled {
+  border-color: #fecaca;
+  color: #7f1d1d;
+  background: #fef2f2;
+} /* --- Formularios (blancos) --- */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+select {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  box-shadow: none;
+  background: #fff;
+  color: #111827;
+}
+input:focus,
+select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(238, 171, 4, 0.25);
+} /* =========================== 6) AYUDAS DE MARCA (SIDEBAR) =========================== */
+.crm-sidebar p strong {
+  color: var(--color-primary);
+}
+.crm-sidebar p .crm-value {
+  color: #ffffff;
+} /* Punto/logo en sidebar */
+.crm-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+.crm-dot-box {
+  width: 35px;
+  height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(238, 171, 4, 0.35);
+  background: transparent;
+}
+.crm-dot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+} /* =========================== 7) HEATMAP “HÁBITO DE PAGO” =========================== */ /* Tarjeta: permitir que los tooltips sobresalgan (no cortar) */
+#panel3c .card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--panel-shadow);
+  overflow: visible; /* clave para que el tooltip no se corte */
+}
+#panel3c .card > h2 {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 16px;
+  border-bottom: 1px solid var(--border);
+} /* Grid: 1 col para AÑO + 12 meses (más ancho para montos) */
+#heatmap {
+  display: grid;
+  grid-template-columns: 80px repeat(12, minmax(96px, 1fr)); /* antes 44px */
+  border-top: 1px solid var(--border);
+} /* Encabezados */
+#heatmap .th {
+  padding: 8px 6px;
+  font-size: 12px;
+  text-align: center;
+  color: #374151;
+  background: #fafafa;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+#heatmap .th.year {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  text-align: left;
+  background: #fafafa;
+} /* Columna AÑO */
+#heatmap .year {
+  padding: 8px;
+  font-weight: 600;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+} /* Celdas + hover (rectangulares, montos centrados, sin salto) */
+#heatmap .cell {
+  height: 40px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f172a;
+  text-align: center;
+  white-space: nowrap;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  transition: transform 0.05s ease;
+  z-index: 0;
+  overflow: visible;
+  cursor: pointer;
+}
+#heatmap .cell:hover {
+  outline: 2px solid rgba(0, 0, 0, 0.05);
+  transform: scale(1.02);
+  z-index: 9;
+} /* Colores por estado */
+#heatmap .ok {
+  background: var(--ok);
+}
+#heatmap .d30 {
+  background: var(--d30);
+}
+#heatmap .d60 {
+  background: var(--d60);
+}
+#heatmap .d90 {
+  background: var(--d90);
+}
+#heatmap .d120 {
+  background: var(--d120);
+}
+#heatmap .d150 {
+  background: var(--d150);
+}
+#heatmap .d180 {
+  background: var(--d180);
+}
+#heatmap .noinfo {
+  background: var(--noinfo);
+}
+#heatmap .postponement {
+  background: var(--postponement);
+} /* Tooltip CSS-only con data-title (por encima de headers sticky) */
+#heatmap .cell[data-title]:hover::after {
+  content: attr(data-title);
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  transform: translate(-50%, -100%);
+  background: #111;
+  color: #fff;
+  padding: 6px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+} /* Forzar tooltip ABAJO cuando la celda lleva .tooltip-below */
+#heatmap .cell.tooltip-below[data-title]:hover::after {
+  top: auto;
+  bottom: -8px;
+  transform: translate(-50%, 100%);
+} /* Leyenda */
+#panel3c .legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: #fafafa;
+  border-top: 1px solid var(--border);
+}
+#panel3c .legend .item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #4b5563;
+}
+#panel3c .legend .sw {
+  width: 18px;
+  height: 12px;
+  border-radius: 3px;
+  outline: 1px solid rgba(0, 0, 0, 0.06);
+}
+#panel3c .legend .tag {
+  font-weight: 600;
+  color: #111;
+}
+#panel3c .wrap {
+  max-width: none;
+} /* =========================== 8) UTILIDADES / RESPONSIVE =========================== */
+@media (max-width: 720px) {
+  #heatmap {
+    grid-template-columns: 60px repeat(12, 1fr);
+  }
+  #heatmap .cell {
+    height: 32px;
+  }
+}
+@media (max-width: 640px) {
+  #page {
+    height: 240px;
+  }
+} /* =========================== 9) Modal Heatmap (maquillaje) =========================== */
+.hm-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.hm-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+} /* Quita cualquier overflow que meta jQuery UI en el acordeón */
+.jqueryui-scope .ui-accordion .ui-accordion-content {
+  overflow: visible; /* en vez de auto/hidden */
+}
+#heatmap .cell {
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  #heatmap .cell:hover {
+    transform: none;
+    outline: none;
+  }
+}

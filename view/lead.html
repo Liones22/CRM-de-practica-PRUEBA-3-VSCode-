@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html class="no-js" lang="es" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRM — Lead</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/foundation.css" />
+    <link
+      rel="stylesheet"
+      href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body class="crm-theme">
+    <div class="off-canvas-wrapper">
+      <div class="off-canvas-wrapper-inner" data-off-canvas-wrapper>
+        <!-- Sidebar -->
+        <aside
+          class="off-canvas position-left reveal-for-large crm-sidebar"
+          id="my-info"
+          data-off-canvas
+          data-position="left"
+        >
+          <div class="row column">
+            <div class="crm-brand-block">
+              <div class="crm-dot-box">
+                <img
+                  src="assets/LOGO-FONDO-NEGRO-1.svg"
+                  alt="AFS"
+                  class="crm-dot-img"
+                />
+              </div>
+              <div class="crm-brand">
+                <strong>AFS</strong>
+                <small>Accounting Financial Services</small>
+              </div>
+            </div>
+            <h5 class="crm-side-title"><strong>Datos del cliente</strong></h5>
+            <p>
+              <strong>Nombre:</strong>
+              <span class="crm-value" id="sidebarClientName">—</span>
+            </p>
+            <p>
+              <strong>ID:</strong>
+              <span class="crm-value" id="sidebarClientId">—</span>
+            </p>
+            <!-- Formulario Lead -->
+            <form id="leadForm" data-abide novalidate>
+              <div class="grid-x grid-margin-x">
+                <div class="cell">
+                  <div
+                    data-abide-error
+                    class="alert callout"
+                    style="display: none"
+                  >
+                    <p>
+                      <i class="fi-alert"></i> Hay errores en el formulario.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="grid-x grid-margin-x">
+                <div class="cell small-11">
+                  <label for="first_name" style="color: #fff"
+                    ><strong>Nombre</strong>
+                    <input
+                      id="first_name"
+                      name="first_name"
+                      type="text"
+                      placeholder="Juan"
+                      required
+                      pattern="alpha"
+                    />
+                    <span class="form-error"
+                      >El campo no puede estar vacío y debe ser texto.</span
+                    >
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="middle_name" style="color: #fff"
+                    ><strong>Segundo nombre</strong>
+                    <input
+                      id="middle_name"
+                      name="middle_name"
+                      type="text"
+                      placeholder="Pablo"
+                      data-abide-ignore
+                    />
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="last_name" style="color: #fff"
+                    ><strong>Apellido</strong>
+                    <input
+                      id="last_name"
+                      name="last_name"
+                      type="text"
+                      placeholder="Gonzales"
+                      required
+                      pattern="alpha"
+                    />
+                    <span class="form-error"
+                      >El campo no puede estar vacío y debe ser texto.</span
+                    >
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="client_id" style="color: #fff"
+                    ><strong>ID Interno</strong>
+                    <input
+                      id="client_id"
+                      name="client_id"
+                      type="text"
+                      placeholder="12345"
+                    />
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="phone" style="color: #fff"
+                    ><strong>Teléfono</strong>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      inputmode="tel"
+                      placeholder="+57 3001234567"
+                      required
+                      pattern="^(?:\+?57)?\s?\d{10}$"
+                    />
+                    <span class="form-error"
+                      >Ingresa un celular colombiano válido (10 dígitos, con o
+                      sin +57).</span
+                    >
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="email" style="color: #fff"
+                    ><strong>Correo electrónico</strong>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      placeholder="ejemplo@correo.com"
+                      required
+                    />
+                    <span class="form-error"
+                      >Ingresa un correo electrónico válido.</span
+                    >
+                  </label>
+                </div>
+                <!-- Dirección -->
+                <div class="cell small-11">
+                  <label for="address_line1" style="color: #fff"
+                    ><strong>Dirección 1</strong>
+                    <input
+                      id="address_line1"
+                      name="address_line1"
+                      type="text"
+                      placeholder="Calle 123 #45-67"
+                    />
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="address_line2" style="color: #fff"
+                    ><strong>Dirección 2</strong>
+                    <input
+                      id="address_line2"
+                      name="address_line2"
+                      type="text"
+                      placeholder="Apartamento, estudio, o piso"
+                    />
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="city" style="color: #fff"
+                    ><strong>Ciudad</strong>
+                    <input
+                      id="city"
+                      name="city"
+                      type="text"
+                      placeholder="Cali"
+                    />
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="region" style="color: #fff"
+                    ><strong>Estado/Departamento</strong>
+                    <input
+                      id="region"
+                      name="region"
+                      type="text"
+                      placeholder="Valle del Cauca"
+                    />
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="postal_code" style="color: #fff"
+                    ><strong>Código postal</strong>
+                    <input
+                      id="postal_code"
+                      name="postal_code"
+                      type="text"
+                      placeholder="760001"
+                    />
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="ssn_itin" style="color: #fff"
+                    ><strong>SSN o ITIN</strong>
+                    <input
+                      id="ssn_itin"
+                      name="ssn_itin"
+                      type="password"
+                      placeholder="123456789"
+                      pattern="^[0-9]{4,15}$"
+                    />
+                    <span class="form-error">Solo dígitos (4–15).</span>
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="state_id" style="color: #fff"
+                    ><strong>Licencia / ID de estado</strong>
+                    <input
+                      id="state_id"
+                      name="state_id"
+                      type="text"
+                      placeholder="Número de licencia"
+                      pattern="^[A-Za-z0-9-]{3,20}$"
+                    />
+                    <span class="form-error"
+                      >Solo letras, números o guiones (3–20).</span
+                    >
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="state_id_us_state" style="color: #fff"
+                    ><strong>Estado USA de licencia / ID</strong>
+                    <input
+                      id="state_id_us_state"
+                      name="state_id_us_state"
+                      type="text"
+                      placeholder="CA"
+                      minlength="1"
+                    />
+                    <span class="form-error"
+                      >El campo debe tener al menos 1 caracter.</span
+                    >
+                  </label>
+                </div>
+                <div class="cell small-11">
+                  <label for="expiration_date" style="color: #fff"
+                    ><strong>Fecha de vencimiento</strong>
+                    <input
+                      id="expiration_date"
+                      name="expiration_date"
+                      type="date"
+                    />
+                  </label>
+                </div>
+              </div>
+              <br />
+              <!-- Programa -->
+              <div class="cell small-11">
+                <fieldset>
+                  <legend>
+                    <strong>¿El cliente aplica para el programa?</strong>
+                  </legend>
+                  <input
+                    id="programa_si"
+                    type="radio"
+                    name="programa"
+                    value="yes"
+                  /><label for="programa_si" style="color: #fff">Sí</label>
+                  <input
+                    id="programa_no"
+                    type="radio"
+                    name="programa"
+                    value="no"
+                  /><label for="programa_no" style="color: #fff">No</label>
+                </fieldset>
+              </div>
+              <div class="grid-x grid-margin-x">
+                <div
+                  class="cell small-11"
+                  id="labelPorqueNo"
+                  style="display: none"
+                >
+                  <label for="debt_type"><strong>¿Por qué no?</strong></label>
+                </div>
+                <div class="cell medium-5" id="tipoDeuda" style="display: none">
+                  <label for="debt_type" style="color: #fff"
+                    >Tipo de deuda
+                    <select id="debt_type" name="debt_type" disabled>
+                      <option value="" style="display: none">
+                        Seleccionar
+                      </option>
+                      <option value="libranza">Libranza</option>
+                      <option value="vehiculo">Vehículo</option>
+                      <option value="hipotecario">Hipotecario</option>
+                      <option value="menor5Millones">
+                        Deuda menor a 5 millones
+                      </option>
+                      <option value="creditoEstado">
+                        Crédito con el estado
+                      </option>
+                      <option value="prestamista">Prestamista</option>
+                      <option value="cooperativa">Cooperativa</option>
+                      <option value="creditoAgro">Crédito agro</option>
+                    </select>
+                  </label>
+                </div>
+                <div
+                  class="cell medium-5"
+                  id="montoDeuda"
+                  style="display: none"
+                >
+                  <label for="debt_amount" style="color: #fff"
+                    >Monto de deuda (USD)
+                    <input
+                      id="debt_amount"
+                      name="debt_amount_display"
+                      type="text"
+                      placeholder="$ 1.000.000"
+                      inputmode="decimal"
+                      disabled
+                    />
+                    <input
+                      type="hidden"
+                      id="debt_amount_raw"
+                      name="debt_amount"
+                      value=""
+                    />
+                    <span class="form-error">Solo números.</span>
+                  </label>
+                </div>
+              </div>
+              <br />
+              <!-- Canales -->
+              <div class="grid-x grid-margin-x">
+                <fieldset class="cell medium-11">
+                  <legend>
+                    <strong>Medios de comunicación con el cliente:</strong>
+                  </legend>
+                  <input
+                    id="ch_call"
+                    name="contact_channels[]"
+                    type="checkbox"
+                    value="llamada"
+                  /><label for="ch_call" style="color: #fff">Llamada</label>
+                  <input
+                    id="ch_instagram"
+                    name="contact_channels[]"
+                    type="checkbox"
+                    value="instagram"
+                  /><label for="ch_instagram" style="color: #fff"
+                    >Instagram</label
+                  >
+                  <input
+                    id="ch_facebook"
+                    name="contact_channels[]"
+                    type="checkbox"
+                    value="facebook"
+                  /><label for="ch_facebook" style="color: #fff"
+                    >Facebook</label
+                  >
+                  <input
+                    id="ch_whatsapp"
+                    name="contact_channels[]"
+                    type="checkbox"
+                    value="whatsapp"
+                  /><label for="ch_whatsapp" style="color: #fff"
+                    >WhatsApp</label
+                  >
+                  <input
+                    id="ch_referral"
+                    name="contact_channels[]"
+                    type="checkbox"
+                    value="referido"
+                  /><label for="ch_referral" style="color: #fff"
+                    >Referido</label
+                  >
+                  <input
+                    id="ch_inperson"
+                    name="contact_channels[]"
+                    type="checkbox"
+                    value="presencial"
+                  /><label for="ch_inperson" style="color: #fff"
+                    >Presencial</label
+                  >
+                </fieldset>
+              </div>
+            </form>
+          </div>
+        </aside>
+        <!-- /Sidebar -->
+        <!-- Contenido -->
+        <div class="off-canvas-content crm-content" data-off-canvas-content>
+          <!-- Mobile title -->
+          <div class="title-bar hide-for-large crm-titlebar">
+            <div class="title-bar-left">
+              <button
+                class="menu-icon"
+                type="button"
+                data-open="my-info"
+              ></button>
+              <span class="title-bar-title">Cambiar datos del cliente</span>
+            </div>
+          </div>
+          <!-- Top bar -->
+          <div class="top-bar crm-topbar" id="responsive-menu">
+            <div class="top-bar-left">
+              <ul class="dropdown menu" data-dropdown-menu>
+                <li class="crm-brand-inline">
+                  <a href="#0" class="crm-brand-link" aria-label="AFS Home">
+                    <img
+                      src="assets/LOGO-FONDO-NEGRO-1.svg"
+                      alt="AFS — Accounting Financial Services"
+                      class="crm-brand-img"
+                      height="24"
+                    />
+                  </a>
+                </li>
+                <li>
+                  <div class="demo">
+                    <form>
+                      <label class="show-for-sr" for="status"
+                        >Estado del lead</label
+                      >
+                      <div
+                        class="select-proxy"
+                        id="statusBox"
+                        style="width: 165px"
+                      >
+                        <select
+                          name="status"
+                          id="status"
+                          aria-label="Estado del lead"
+                        >
+                          <option>Para procesar</option>
+                          <option>Verificación pendiente</option>
+                          <option>Necesita atención</option>
+                          <option>En espera</option>
+                          <option>Cancelado</option>
+                        </select>
+                        <span
+                          class="visual"
+                          aria-hidden="true"
+                          aria-live="polite"
+                        ></span>
+                      </div>
+                    </form>
+                  </div>
+                </li>
+                <li class="has-submenu">
+                  <a href="#0">Leads</a>
+                  <ul class="submenu menu vertical" data-submenu>
+                    <li><a href="#0">Clientes</a></li>
+                    <li><a href="#0">Eventos</a></li>
+                  </ul>
+                </li>
+                <li><a href="#0">Dashboard</a></li>
+              </ul>
+            </div>
+            <div class="top-bar-right">
+              <ul class="menu">
+                <li>
+                  <button
+                    type="button"
+                    class="button success"
+                    id="btnSaveCloseTop"
+                  >
+                    Guardar y cerrar
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="button warning" id="btnSaveTop">
+                    Guardar
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="button alert" id="btnCloseTop">
+                    Cerrar
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <!-- Tabs -->
+          <ul class="tabs crm-tabs" data-tabs id="collapsing-tabs">
+            <li class="tabs-title is-active">
+              <a href="#panel1c" aria-selected="true">Gestión del cliente</a>
+            </li>
+            <li class="tabs-title"><a href="#panel2c">Tarjetas</a></li>
+            <li class="tabs-title"><a href="#panel3c">Datos financieros</a></li>
+            <li class="tabs-title"><a href="#panel4c">Herramientas</a></li>
+          </ul>
+          <!-- Contenido Tabs -->
+          <div class="tabs-content" data-tabs-content="collapsing-tabs">
+            <!-- Panel 1: Gestión -->
+            <section class="tabs-panel is-active" id="panel1c">
+              <div id="accordion" class="jqueryui-scope">
+                <h3>Agregar nota</h3>
+                <div>
+                  <div class="wrap">
+                    <pre id="page" contenteditable="true" class="editor"></pre>
+                    <div class="status">
+                      <div id="status-left">Listo</div>
+                      <div id="status-right">0 palabras</div>
+                    </div>
+                  </div>
+                  <div
+                    class="small button-group"
+                    style="display: flex; justify-content: flex-end"
+                  >
+                    <button
+                      id="btnSaveNote"
+                      class="button success"
+                      type="button"
+                      style="margin-top: 1rem"
+                    >
+                      Guardar nota
+                    </button>
+                    <button
+                      type="button"
+                      class="button warning"
+                      style="margin-top: 1rem"
+                      id="btnClearNote"
+                    >
+                      Limpiar
+                    </button>
+                  </div>
+                </div>
+                <h3>Notas</h3>
+                <div>
+                  <table
+                    class="hover unstriped stack crm-table"
+                    id="notesTable"
+                  >
+                    <thead>
+                      <tr>
+                        <th>Representante</th>
+                        <th>Nota</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th style="width: 160px">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="notesTbody">
+                      <!-- dinámico -->
+                    </tbody>
+                  </table>
+                </div>
+                <h3>Enviar Invoice</h3>
+                <div>
+                  <div
+                    class="cell medium-6 grid-x grid-margin-x"
+                    id="medioEnvio"
+                  >
+                    <label for="invoice_channel"
+                      >Seleccione medio de envío.
+                      <select id="invoice_channel" name="invoice_channel">
+                        <option value="" style="display: none">
+                          Seleccionar
+                        </option>
+                        <option value="email">Email</option>
+                        <option value="sms">SMS</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div
+                    id="showInChoice"
+                    style="display: none"
+                    class="grid-x grid-margin-x cell medium-6"
+                  >
+                    <div class="cell medium-6" id="tipoInvoice">
+                      <label for="invoice_type"
+                        >Seleccione tipo de Invoice.
+                        <select id="invoice_type" name="invoice_type" disabled>
+                          <option value="" style="display: none">
+                            Seleccionar
+                          </option>
+                          <option value="paid">Cuentas pagadas</option>
+                          <option value="due">Cuentas por pagar</option>
+                          <option value="both">Ambas</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="cell medium-6" id="formato">
+                      <label for="invoice_format"
+                        >Seleccione formato.
+                        <select
+                          id="invoice_format"
+                          name="invoice_format"
+                          disabled
+                        >
+                          <option value="" style="display: none">
+                            Seleccionar
+                          </option>
+                          <option value="pdf">PDF</option>
+                          <option value="link">Link</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div
+                      class="cell"
+                      id="buttonEnviar"
+                      style="margin-top: 2rem"
+                    >
+                      <button
+                        class="button success"
+                        type="button"
+                        id="btnSendInvoice"
+                      >
+                        Enviar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <h3>Enviar mensaje de texto</h3>
+                <div>
+                  <p>Aquí un formulario para enviar un mensaje de texto.</p>
+                </div>
+              </div>
+            </section>
+            <!-- Panel 2: Tarjetas -->
+            <section class="tabs-panel" id="panel2c">
+              <div id="accordion2" class="jqueryui-scope">
+                <h3>Agregar tarjeta</h3>
+                <div>
+                  <form id="addCardForm" autocomplete="off">
+                    <div class="grid-x grid-margin-x">
+                      <div class="cell small-12 medium-3">
+                        <label
+                          >Nombre del titular
+                          <input
+                            id="card_holder"
+                            name="card_holder"
+                            type="text"
+                            placeholder="Juan Pablo Gonzales"
+                            required
+                            pattern="^[A-Za-z\s]+$"
+                          />
+                        </label>
+                        <label
+                          >Número de tarjeta
+                          <input
+                            id="card_number"
+                            name="card_number"
+                            type="text"
+                            placeholder="1234 5678 9012 3456"
+                            required
+                          />
+                        </label>
+                        <label
+                          >Fecha de vencimiento
+                          <input
+                            id="card_expiry"
+                            name="card_expiry"
+                            type="text"
+                            placeholder="MM/AA"
+                          />
+                        </label>
+                        <label
+                          >CVC
+                          <input
+                            id="card_cvc"
+                            name="card_cvc"
+                            type="text"
+                            placeholder="123"
+                            required
+                          />
+                        </label>
+                      </div>
+                      <div class="cell small-12 medium-3">
+                        <label
+                          >Tipo de tarjeta
+                          <select id="card_type" name="card_type" required>
+                            <option value="" style="display: none">
+                              Seleccionar
+                            </option>
+                            <option value="default">
+                              Ingresa el número de tarjeta
+                            </option>
+                            <option value="visa">Visa</option>
+                            <option value="mastercard">MasterCard</option>
+                            <option value="amex">American Express</option>
+                            <option value="discover">Discover</option>
+                          </select>
+                        </label>
+                        <label
+                          >Zip Code
+                          <input
+                            id="card_zip"
+                            name="card_zip"
+                            type="text"
+                            placeholder="760001"
+                          />
+                        </label>
+                        <label
+                          >Categoría
+                          <select
+                            id="card_category"
+                            name="card_category"
+                            required
+                          >
+                            <option value="" style="display: none">
+                              Seleccionar
+                            </option>
+                            <option value="credito">Crédito</option>
+                            <option value="debito">Débito</option>
+                            <option value="prepago">Prepago</option>
+                          </select>
+                        </label>
+                        <div
+                          class="grid-x grid-margin-x"
+                          style="margin-top: 0.5rem"
+                        >
+                          <div class="cell small-12">
+                            <button
+                              class="button success expanded"
+                              type="submit"
+                              id="btnCardSubmit"
+                            >
+                              Agregar tarjeta
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+                <h3>Tarjetas</h3>
+                <div
+                  class="grid-x grid-margin-x small-up-2 medium-up-3 large-up-4"
+                  id="cardsGrid"
+                >
+                  <!-- dinámico -->
+                </div>
+              </div>
+            </section>
+            <!-- Panel 3: Datos financieros -->
+            <section class="tabs-panel" id="panel3c">
+              <div id="accordion3" class="jqueryui-scope">
+                <!-- === Panel 1: Cuentas / Deudas === -->
+                <h3>Cuentas / Deudas</h3>
+                <div>
+                  <form id="debtForm" autocomplete="off">
+                    <input type="hidden" id="debt_id" value="" />
+                    <div class="grid-x grid-margin-x">
+                      <div class="cell small-12 medium-5">
+                        <label
+                          >Nombre de la deuda / cuenta
+                          <input
+                            id="debt_name"
+                            type="text"
+                            placeholder="Crédito vehículo"
+                            required
+                          />
+                        </label>
+                      </div>
+                      <div class="cell small-12 medium-3">
+                        <label
+                          >Monto (COP)
+                          <input
+                            id="debt_value"
+                            type="text"
+                            placeholder="$ 0"
+                            inputmode="decimal"
+                          />
+                        </label>
+                      </div>
+                      <div class="cell small-12 medium-4">
+                        <label
+                          >Notas (opcional)
+                          <input id="debt_note" type="text" placeholder="—" />
+                        </label>
+                      </div>
+                      <div
+                        class="cell small-12"
+                        style="
+                          display: flex;
+                          gap: 0.5rem;
+                          justify-content: flex-end;
+                        "
+                      >
+                        <button
+                          type="submit"
+                          class="button success"
+                          id="btnDebtAdd"
+                        >
+                          Agregar
+                        </button>
+                        <button
+                          type="button"
+                          class="button warning"
+                          id="btnDebtClear"
+                        >
+                          Limpiar
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                  <table
+                    class="hover unstriped stack crm-table"
+                    id="debtsTable"
+                    style="margin-top: 1rem"
+                  >
+                    <thead>
+                      <tr>
+                        <th>Cuenta/Deuda</th>
+                        <th>Monto</th>
+                        <th>Notas</th>
+                        <th style="width: 160px">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="debtsTbody">
+                      <!-- dinámico -->
+                    </tbody>
+                  </table>
+                </div>
+                <!-- === Panel 2: Pagos (heatmap) === -->
+                <h3>Pagos</h3>
+                <div class="wrap">
+                  <h5>Detalles</h5>
+                  <div id="paymentSummary" class="grid-x grid-margin-x">
+                    <div class="cell small-12 medium-6">
+                      <strong>Inicio del plan:</strong>
+                      <span id="ps-start">—</span>
+                    </div>
+                    <div class="cell small-12 medium-6">
+                      <strong>Fin estimado:</strong> <span id="ps-end">—</span>
+                    </div>
+                    <div class="cell small-12 medium-6">
+                      <strong>Plazo:</strong> <span id="ps-term">—</span>
+                    </div>
+                    <div class="cell small-12 medium-6">
+                      <strong>Cuota mensual:</strong>
+                      <span id="ps-installment">—</span>
+                    </div>
+                    <div class="cell small-12 medium-6">
+                      <strong>Cuotas pagadas:</strong>
+                      <span id="ps-paid">—</span>
+                    </div>
+                    <div class="cell small-12 medium-6">
+                      <strong>Total pagado:</strong>
+                      <span id="ps-total">—</span>
+                    </div>
+                    <div class="cell small-12 medium-6">
+                      <strong>Saldo estimado:</strong>
+                      <span id="ps-remaining">—</span>
+                    </div>
+                    <div class="cell small-12 medium-6">
+                      <strong>Próximo vencimiento:</strong>
+                      <span id="ps-next">—</span>
+                    </div>
+                    <div class="cell small-12">
+                      <strong>Estado general:</strong>
+                      <span id="ps-status">—</span>
+                    </div>
+                  </div>
+                  <hr />
+                  <div
+                    id="accordionReductions"
+                    class="jqueryui-scope"
+                    style="margin-bottom: 1rem"
+                  >
+                    <h3>Historial de reducciones</h3>
+                    <div>
+                      <table
+                        class="hover unstriped stack crm-table"
+                        id="reductionsTable"
+                      >
+                        <thead>
+                          <tr>
+                            <th>Fecha</th>
+                            <th>Monto (COP)</th>
+                            <th>Cuenta</th>
+                            <th>Observaciones</th>
+                          </tr>
+                        </thead>
+                        <tbody id="reductionsTbody">
+                          <!-- dinámico -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div id="accordionRefunds" class="jqueryui-scope">
+                    <h3>Historial de devoluciones</h3>
+                    <div>
+                      <table
+                        class="hover unstriped stack crm-table"
+                        id="refundsTable"
+                      >
+                        <thead>
+                          <tr>
+                            <th>Fecha</th>
+                            <th>Monto (COP)</th>
+                            <th>Cuenta</th>
+                            <th>Observaciones</th>
+                          </tr>
+                        </thead>
+                        <tbody id="refundsTbody">
+                          <!-- dinámico -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <hr />
+                  <div class="card">
+                    <h2>Hábito de pago</h2>
+                    <div class="grid" id="heatmap">
+                      <!-- headers y filas por JS -->
+                    </div>
+                    <div class="legend">
+                      <div class="item">
+                        <span class="sw" style="background: var(--ok)"></span
+                        >Al día
+                      </div>
+                      <div class="item">
+                        <span class="sw" style="background: var(--postponement)"></span
+                        >Aplazado
+                      </div>
+                      <div class="item">
+                        <span class="sw" style="background: var(--d30)"></span
+                        >30 días en mora
+                      </div>
+                      <div class="item">
+                        <span class="sw" style="background: var(--d60)"></span
+                        >60 días en mora
+                      </div>
+                      <div class="item">
+                        <span class="sw" style="background: var(--d90)"></span
+                        >90 días en mora
+                      </div>
+                      <div class="item">
+                        <span class="sw" style="background: var(--d120)"></span
+                        >120 días en mora
+                      </div>
+                      <div class="item">
+                        <span class="sw" style="background: var(--d150)"></span
+                        >150 días en mora
+                      </div>
+                      <div class="item">
+                        <span class="sw" style="background: var(--d180)"></span
+                        >180 días en mora
+                      </div>
+                      <div class="item">
+                        <span
+                          class="sw"
+                          style="background: var(--noinfo)"
+                        ></span
+                        >Sin información
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Modal Heatmap -->
+                  <div class="reveal tiny" id="hmModal" data-reveal>
+                    <div class="hm-modal-header">
+                      <h4 class="hm-title">Detalle de pago</h4>
+                    </div>
+                    <form
+                      id="hmForm"
+                      class="hm-form grid-x grid-margin-x grid-margin-y"
+                    >
+                      <div class="cell small-12 medium-6">
+                        <label for="hmYear">Año</label>
+                        <input id="hmYear" type="text" readonly />
+                      </div>
+                      <div class="cell small-12 medium-6">
+                        <label for="hmMonth">Mes</label>
+                        <input id="hmMonth" type="text" readonly />
+                      </div>
+                      <div class="cell small-12 medium-4">
+                        <label for="hmAmount">Monto (COP)</label>
+                        <input
+                          id="hmAmount"
+                          type="text"
+                          placeholder="$ 0"
+                          inputmode="decimal"
+                        />
+                      </div>
+                      <div class="cell small-12 medium-4">
+                        <label for="hmAFS">AFS</label>
+                        <input
+                          id="hmAFS"
+                          type="text"
+                          placeholder="$ 0"
+                          inputmode="decimal"
+                        />
+                      </div>
+                      <div class="cell small-12 medium-4">
+                        <label for="hmDiscount">Discount</label>
+                        <input
+                          id="hmDiscount"
+                          type="text"
+                          placeholder="$ 0"
+                          disabled
+                          aria-disabled="true"
+                        />
+                      </div>
+                      <div class="cell small-12 medium-5">
+                        <label
+                          >Estado
+                          <select id="hmStatus">
+                            <option value="ok">Al día</option>
+                            <option value="postponement">Aplazado</option>
+                            <option value="d30">30 días en mora</option>
+                            <option value="d60">60 días en mora</option>
+                            <option value="d90">90 días en mora</option>
+                            <option value="d120">120 días en mora</option>
+                            <option value="d150">150 días en mora</option>
+                            <option value="d180">180 días en mora</option>
+                            <option value="noinfo">Sin información</option>
+                          </select>
+                        </label>
+                      </div>
+                      <div class="cell small-12">
+                        <div
+                          class="hm-footer-actions"
+                          style="
+                            display: flex;
+                            justify-content: flex-end;
+                            gap: 0.5rem;
+                            margin-top: 0.5rem;
+                          "
+                        >
+                          <button
+                            type="button"
+                            class="button secondary"
+                            id="hmBtnReset"
+                          >
+                            Restablecer
+                          </button>
+                          <button
+                            type="button"
+                            class="button alert"
+                            id="hmBtnDelete"
+                          >
+                            Eliminar
+                          </button>
+                          <button
+                            type="button"
+                            class="button success"
+                            id="hmBtnSave"
+                          >
+                            Guardar
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+                    <button
+                      class="close-button"
+                      data-close
+                      aria-label="Cerrar"
+                      type="button"
+                    >
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                    <div class="cell small-12">
+                      <label for="hmNote">Notas</label>
+                      <textarea
+                        id="hmNote"
+                        rows="3"
+                        placeholder="Ej.: Cliente prometió pago el 20/11, enviar recordatorio el 18/11"
+                      ></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <!-- Panel 4 -->
+            <section class="tabs-panel" id="panel4c">
+              <div class="row">
+                <div class="medium-6 columns">
+                  <h3>Herramientas</h3>
+                  <p>Herramientas disponibles para el cliente.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Editar Nota -->
+    <div class="reveal small" id="noteEditModal" data-reveal>
+      <h4>Editar nota</h4>
+      <form id="noteEditForm">
+        <input type="hidden" id="note_edit_id" value="" />
+        <label
+          >Contenido
+          <textarea
+            id="note_edit_text"
+            rows="6"
+            placeholder="Escribe la nota..."
+          ></textarea>
+        </label>
+        <label
+          >Estado
+          <select id="note_edit_status">
+            <option>Para procesar</option>
+            <option>Verificación pendiente</option>
+            <option>Necesita atención</option>
+            <option>En espera</option>
+            <option>Cancelado</option>
+          </select>
+        </label>
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem">
+          <button type="button" class="button secondary" data-close>
+            Cancelar
+          </button>
+          <button type="submit" class="button success">Guardar cambios</button>
+        </div>
+      </form>
+      <button class="close-button" data-close aria-label="Cerrar" type="button">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <!-- Editar Tarjeta -->
+    <div class="reveal small" id="cardEditModal" data-reveal>
+      <h4>Editar tarjeta</h4>
+      <form id="cardEditForm" autocomplete="off">
+        <input type="hidden" id="card_edit_id" value="" />
+        <label
+          >Titular
+          <input
+            id="card_edit_holder"
+            type="text"
+            required
+            pattern="^[A-Za-z\s]+$"
+          />
+        </label>
+        <label
+          >Número de tarjeta
+          <input id="card_edit_number" type="text" required />
+        </label>
+        <label
+          >Fecha de vencimiento
+          <input id="card_edit_expiry" type="text" placeholder="MM/AA" />
+        </label>
+        <label
+          >CVC
+          <input id="card_edit_cvc" type="text" placeholder="123" required />
+        </label>
+        <label
+          >Tipo
+          <select id="card_edit_type">
+            <option value="default">Ingresa el número de tarjeta</option>
+            <option value="visa">Visa</option>
+            <option value="mastercard">MasterCard</option>
+            <option value="amex">American Express</option>
+            <option value="discover">Discover</option>
+          </select>
+        </label>
+        <label>Zip <input id="card_edit_zip" type="text" /> </label>
+        <label
+          >Categoría
+          <select id="card_edit_category">
+            <option value="credito">Crédito</option>
+            <option value="debito">Débito</option>
+            <option value="prepago">Prepago</option>
+          </select>
+        </label>
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem">
+          <button type="button" class="button secondary" data-close>
+            Cancelar
+          </button>
+          <button type="submit" class="button success">Guardar cambios</button>
+        </div>
+      </form>
+      <button class="close-button" data-close aria-label="Cerrar" type="button">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <!-- Editar Deuda -->
+    <div class="reveal tiny" id="debtEditModal" data-reveal>
+      <h4>Editar deuda / cuenta</h4>
+      <form id="debtEditForm">
+        <input type="hidden" id="debt_edit_id" value="" />
+        <label
+          >Nombre <input id="debt_edit_name" type="text" required />
+        </label>
+        <label
+          >Monto (COP)
+          <input id="debt_edit_value" type="text" inputmode="decimal" />
+        </label>
+        <label>Notas <input id="debt_edit_note" type="text" /> </label>
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem">
+          <button type="button" class="button secondary" data-close>
+            Cancelar
+          </button>
+          <button type="submit" class="button success">Guardar cambios</button>
+        </div>
+      </form>
+      <button class="close-button" data-close aria-label="Cerrar" type="button">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <!-- Confirmación genérica -->
+    <div class="reveal tiny" id="confirmModal" data-reveal>
+      <h5 id="confirmTitle">Confirmar acción</h5>
+      <p id="confirmMessage">¿Deseas continuar?</p>
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem">
+        <button class="button secondary" data-close id="confirmCancel">
+          Cancelar
+        </button>
+        <button class="button alert" id="confirmOk">Sí, eliminar</button>
+      </div>
+      <button class="close-button" data-close aria-label="Cerrar" type="button">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <!-- JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
+    <script src="js/vendor/what-input.js"></script>
+    <script src="js/vendor/foundation.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

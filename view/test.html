@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hábitos de pago — Heatmap</title>
+<style>
+  :root{
+    --bg: #0f0b1e;
+    --panel: #1e1540;
+    --text: #e9e6f5;
+    --muted: #bdb7d8;
+    /* Paleta estados (ajústala a tu marca) */
+    --ok: #67c59b;
+    --d30: #f2b04d;
+    --d60: #f28a2e;
+    --d90: #e85f26;
+    --d120:#cd4a7c;
+    --d150:#9e3db0;
+    --d180:#7a2a8a;
+    --noinfo:#3a2b66;
+    --border:#3e336e;
+    --header:#2a1e56;
+    --sticky:#2c215c;
+  }
+
+  body{margin:0; font-family: ui-sans-serif,system-ui,Segoe UI,Roboto; background:var(--bg); color:var(--text);}
+
+  .wrap{max-width:1100px; margin:40px auto; padding:20px;}
+  .card{
+    background:var(--panel);
+    border-radius:16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    overflow:hidden;
+  }
+
+  .card h2{margin:0; padding:18px 20px; background:var(--header); font-size:18px;}
+
+  /* GRID: 1 col para AÑO + 12 meses */
+  .grid{
+    display:grid;
+    grid-template-columns: 90px repeat(12, minmax(48px,1fr));
+    border-top:1px solid var(--border);
+  }
+
+  /* Encabezados */
+  .th{
+    padding:10px 8px;
+    font-size:12px;
+    color:var(--muted);
+    text-align:center;
+    background:var(--header);
+    border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    position: sticky; top:0; z-index:2;
+  }
+  .th.year{position:sticky; left:0; z-index:3; background:var(--sticky); text-align:left}
+
+  /* Celdas */
+  .year{
+    padding:10px; font-weight:600; border-right:1px solid var(--border);
+    border-bottom:1px solid var(--border); background:var(--sticky);
+    position: sticky; left:0; z-index:1;
+  }
+  .cell{
+    height:42px; border-right:1px solid var(--border); border-bottom:1px solid var(--border);
+    cursor:default; position:relative; transition:transform .05s ease;
+  }
+  .cell:hover{outline:2px solid rgba(255,255,255,.2); transform: scale(1.02); z-index:1}
+
+  /* Colores por estado */
+  .ok{background:var(--ok)}
+  .d30{background:var(--d30)}
+  .d60{background:var(--d60)}
+  .d90{background:var(--d90)}
+  .d120{background:var(--d120)}
+  .d150{background:var(--d150)}
+  .d180{background:var(--d180)}
+  .noinfo{background:var(--noinfo)}
+
+  /* Tooltip simple con data-title */
+  .cell[data-title]:hover::after{
+    content: attr(data-title);
+    position:absolute; left:50%; top:-8px; transform:translate(-50%,-100%);
+    background:#140f2b; color:#fff; padding:6px 8px; font-size:12px; white-space:nowrap;
+    border:1px solid var(--border); border-radius:8px; box-shadow:0 6px 16px rgba(0,0,0,.4);
+  }
+
+  /* Leyenda */
+  .legend{display:flex; gap:14px; flex-wrap:wrap; padding:16px 20px; background: #201849; border-top:1px solid var(--border)}
+  .legend .item{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted)}
+  .legend .sw{width:18px; height:12px; border-radius:3px; outline:1px solid rgba(255,255,255,.08)}
+  .legend .tag{font-weight:600; color:#fff}
+  @media (max-width:720px){
+    .grid{grid-template-columns: 64px repeat(12, 1fr)}
+    .cell{height:36px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Hábito de pago</h2>
+
+      <!-- Encabezado -->
+      <div class="grid" id="heatmap">
+        <!-- La primera fila (encabezados) se inyecta por JS -->
+      </div>
+
+      <!-- Leyenda -->
+      <div class="legend">
+        <div class="item"><span class="sw" style="background:var(--ok)"></span><span class="tag">Al día</span></div>
+        <div class="item"><span class="sw" style="background:var(--d30)"></span>30 días en mora</div>
+        <div class="item"><span class="sw" style="background:var(--d60)"></span>60</div>
+        <div class="item"><span class="sw" style="background:var(--d90)"></span>90</div>
+        <div class="item"><span class="sw" style="background:var(--d120)"></span>120</div>
+        <div class="item"><span class="sw" style="background:var(--d150)"></span>150</div>
+        <div class="item"><span class="sw" style="background:var(--d180)"></span>180</div>
+        <div class="item"><span class="sw" style="background:var(--noinfo)"></span>Sin información</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/**
+ * Estructura de datos:
+ *  years: [2021, 2022, ...]
+ *  months: fijo (ENE..DIC)
+ *  data[year][monthIndex] = uno de: 'ok','d30','d60','d90','d120','d150','d180','noinfo'
+ *  Puedes generar esto desde tu backend o cargar un JSON.
+ */
+const MONTHS = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+
+const years = [2021, 2022, 2023, 2024, 2025];
+
+const data = {
+  2021: ['noinfo','noinfo','noinfo','noinfo','noinfo','noinfo','noinfo','noinfo','ok','ok','ok','ok'],
+  2022: Array(12).fill('ok'),
+  2023: Array(12).fill('ok'),
+  2024: ['ok','ok','ok','ok','ok','ok','ok','ok','ok','d90','d90','d180'],
+  2025: ['ok','ok','ok','d30','ok','ok','ok','ok','ok','ok','ok','ok'],
+};
+
+/* Texto amigable para el tooltip */
+const labels = {
+  ok: 'Al día',
+  d30: '30 días en mora',
+  d60: '60 días en mora',
+  d90: '90 días en mora',
+  d120:'120 días en mora',
+  d150:'150 días en mora',
+  d180:'180 días en mora',
+  noinfo:'Sin información',
+};
+
+const grid = document.getElementById('heatmap');
+
+/* Render: encabezados */
+const corner = document.createElement('div');
+corner.className = 'th year';
+corner.textContent = 'AÑO';
+grid.appendChild(corner);
+
+MONTHS.forEach(m=>{
+  const el = document.createElement('div');
+  el.className = 'th';
+  el.textContent = m;
+  grid.appendChild(el);
+});
+
+/* Render: filas por año */
+years.forEach(y=>{
+  // etiqueta año (sticky left)
+  const yEl = document.createElement('div');
+  yEl.className = 'year';
+  yEl.textContent = y;
+  grid.appendChild(yEl);
+
+  // 12 meses
+  const row = data[y] || Array(12).fill('noinfo');
+  for(let i=0;i<12;i++){
+    const st = row[i] || 'noinfo';
+    const cell = document.createElement('div');
+    cell.className = `cell ${st}`;
+    cell.setAttribute('data-title', `${MONTHS[i]} ${y} — ${labels[st]}`);
+    cell.setAttribute('aria-label', `${MONTHS[i]} ${y}: ${labels[st]}`);
+    grid.appendChild(cell);
+  }
+});
+
+/* API de ejemplo: setStatus(year, monthIndex, status) */
+function setStatus(year, monthIndex, status){
+  if(!labels[status]) throw new Error('Estado inválido');
+  data[year] ||= Array(12).fill('noinfo');
+  data[year][monthIndex] = status;
+  // Re-render mínimo: reemplazar la celda correspondiente
+  const yearIdx = years.indexOf(year);
+  if(yearIdx === -1) return;
+  // Índice de celda dentro del grid:
+  // 1 fila de encabezados = 13 celdas
+  // Después, cada fila tiene 13 celdas (1 año + 12 meses)
+  const start = 13 + yearIdx*13 + 1; // +1 para saltar la columna Año
+  const cellIndex = start + monthIndex;
+  const cell = grid.children[cellIndex];
+  cell.className = 'cell ' + status;
+  cell.setAttribute('data-title', `${MONTHS[monthIndex]} ${year} — ${labels[status]}`);
+}
+</script>
+</body>
+</html>
